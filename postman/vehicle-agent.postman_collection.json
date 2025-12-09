@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Vehicle Agent API",
+    "description": "Collection to explore the Vehicle Agent REST API for search, export and healthcheck operations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Healthcheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Search vehicles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"Toyota\",\n  \"year_min\": 2015,\n  \"year_max\": 2022,\n  \"fuel_type\": \"gasoline\",\n  \"transmission\": \"automatic\",\n  \"limit\": 5,\n  \"user_profile\": {\n    \"preferred_body_types\": [\"suv\"],\n    \"preferred_brands\": [\"Toyota\"],\n    \"budget_brl\": 120000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["search"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Export search results",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"Toyota\",\n  \"year_min\": 2015,\n  \"year_max\": 2022,\n  \"limit\": 50\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/export?format=csv",
+          "host": ["{{baseUrl}}"],
+          "path": ["export"],
+          "query": [
+            {
+              "key": "format",
+              "value": "csv"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
